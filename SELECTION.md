@@ -1,6 +1,5 @@
 # Paper selection: Michael Hicks, UPenn
 
-Checked 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No eligibility pre-screen file exists for this professor in tracker/eligibility (checked 2026-12-01), so nothing was inherited unverified.
 
 ## Candidate 1: Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization
 
