@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Keying Cedar's policy slice on the action: a study</title>
+  <meta name="description" content="A rebuild of sound policy slicing from the Cedar paper, and a measured extension that adds the request action to the slice key.">
+  <script type="module" crossorigin src="/cedar-action-slicing-study/assets/main-LrQKOLE5.js"></script>
+  <link rel="stylesheet" crossorigin href="/cedar-action-slicing-study/assets/main-CLrxR4tJ.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page reads one file, data.json, built from the validated run; check that it was served with the page, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="title">
+        <div class="lead-text">
+          <p class="kicker">An independent study of the Cedar authorization language</p>
+          <h1 id="title">Keying Cedar's policy slice on the action as well</h1>
+          <p class="question">Cedar evaluates a request against a slice of the policy store: only the policies whose principal and resource scope could match. We asked whether adding the request action to that key makes the slice smaller while every decision stays the same.</p>
+          <div class="finding">
+            <h2>Finding on both template benchmarks, 50 entities per type, 10 datastores each</h2>
+            <p>The action key cut the slice by a mean of <strong class="fig">0.718</strong> on gdrive-templates (95% half-width 0.019, 10 of 10 datastores) and <strong class="fig">0.400</strong> on github-templates (95% half-width 0.018, 10 of 10 datastores).</p>
+            <h2>Control on the same requests: the paper's scope-only key</h2>
+            <p>Decisions agreed with unsliced evaluation for 4,000 of 4,000 requests under each key, 0 discordant.</p>
+          </div>
+          <p><a class="button primary" href="#bench">Open the datastore bench</a></p>
+        </div>
+        <figure class="lead-case" aria-labelledby="lead-case-title">
+          <h2 id="lead-case-title">Saved example: gdrive-templates, seed 1000</h2>
+          <div id="lead-tally"></div>
+          <figcaption>Mean policies a request evaluates, one cell per policy, out of 498 policies in this store. Scope key 5.420, action key 1.765, a cut of 0.674.</figcaption>
+        </figure>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title">Datastore bench: our extension run, 50 entities per type, 200 requests per datastore</h2>
+        <p class="sub">Pick a benchmark and one of its 10 datastores, read its saved numbers, compare it with another datastore and export a case note.</p>
+        <div class="bench-grid">
+          <div class="picker">
+            <div class="switch" role="group" aria-label="Benchmark">
+              <button type="button" data-app="gdrive-templates" aria-pressed="true">gdrive-templates</button>
+              <button type="button" data-app="github-templates" aria-pressed="false">github-templates</button>
+            </div>
+            <ul id="cases" class="cases" aria-label="Datastores"></ul>
+            <div class="walk">
+              <button type="button" id="play">Walk the 10 datastores</button>
+              <button type="button" id="pause" disabled>Pause</button>
+              <p id="playstate" aria-live="polite">paused</p>
+            </div>
+          </div>
+          <div class="sheet" aria-live="polite">
+            <h3 id="case-title"></h3>
+            <div id="case-tally"></div>
+            <dl id="case-facts" class="pair-list"></dl>
+            <label class="compare-label" for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div class="scroll-region" role="region" aria-label="Comparison table" tabindex="0">
+              <table id="compare-table"></table>
+            </div>
+            <p><button type="button" id="export" class="primary">Export case note (JSON)</button></p>
+            <p class="small">The note carries the package version, the data sha256 and the claim ids it rests on. Check it with <code>python3 website/tools/check_export.py note.json</code> from the package folder.</p>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-title">
+          <h3 id="chart-title">Cut per datastore, action key against scope key, 50 entities per type</h3>
+          <div id="chart"></div>
+          <figcaption>One dot per datastore, 10 per benchmark. The dashed rule is the sealed target for the lower 95% bound, 0.30; the lower bounds were 0.700 (gdrive-templates) and 0.382 (github-templates). The ringed dot is the datastore open on the bench.</figcaption>
+        </figure>
+      </section>
+
+      <section class="notes" aria-label="Paper, reproduction, extension and sources">
+        <details>
+          <summary>The paper: what Cedar set out to do</summary>
+          <div class="body">
+            <p>Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization (OOPSLA 2024, extended version arXiv 2403.04651v2) presents a policy language, developed at Amazon Web Services, that decides whether a principal may take an action on a resource. Michael Hicks is one of its authors.</p>
+            <p>Its method, in plain terms: each policy names a scope (which principals, actions and resources it can apply to) and conditions. A template is a policy with open slots; linking it to a concrete principal and resource makes a new policy, so stores with many links grow large. Sound slicing indexes policies by their principal and resource scope so that a request is evaluated only against the policies it could match. The paper argues that a policy left out of the slice cannot be satisfied by the request, so the decision cannot change.</p>
+            <p>Fig. 15 shows this on two template benchmarks, gdrive-templates and github-templates: unsliced evaluation time grows with the number of entities, sliced time stays flat.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our reproduction of Fig. 15, development slice of 5 datastores per app</summary>
+          <div class="body">
+            <p>We rebuilt the slicer in Python from the paper's released index code and evaluated requests with the cedarpy binding of Cedar's Rust core, using the authors' own entity generators. Our reimplementation met 4 of 4 pre-stated checks against Fig. 15 on a development slice of 5 datastores per app: sliced and unsliced decisions agreed on every request, the slice stayed a small fraction of the store, linked policies grew more than tenfold as entities grew, and unsliced evaluation took longer than sliced.</p>
+            <p>How close we came: we match the ordering in the figure, not its magnitudes. Our times are higher than the paper's and include Python call overhead. The paper-scale run of 200 datastores x 500 requests x 7 sizes is unrun.</p>
+            <p class="label">Label: actual local execution.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our extension on both benchmarks, 50 entities per type</summary>
+          <div class="body">
+            <p>We added the request action to the slice key, so a policy whose action scope cannot match is also left out. The sealed target was a lower 95% bound of at least 0.30 in both apps; the lower bounds were 0.700 and 0.382, so the hypothesis is supported in both.</p>
+            <p>Mean slice size fell from 5.41 to 1.52 policies on gdrive-templates and from 3.44 to 2.06 on github-templates. The kept share of linked policies was 0.228 against a predicted 0.2 on gdrive-templates and 0.577 against 0.6 on github-templates. A clean rerun matched all 20 of 20 rows exactly, timing excluded.</p>
+            <p class="label">Labels: actual local execution, separately implemented local validation, clean rerun.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <div class="body">
+            <p>Each datastore is built by the authors' generator with its own seed. Requests pick a uniform action, then a principal and resource of the types the schema allows for that action. Every request is evaluated three ways: unsliced, scope-key slice, action-key slice. The cut for a datastore is one minus the ratio of mean action-key slice to mean scope-key slice. The protocol was sealed before the run, and a separate validator, which imports none of our code, recomputed the endpoint from the raw receipts.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <div class="body">
+            <ul>
+              <li>Timing is wall clock with Python overhead and is not a claim about Cedar's Rust slicer.</li>
+              <li>Requests come from our uniform sampler, not the paper's fuzzer-based generator, so the size of the cut depends on that action mix and on how many actions each template names.</li>
+              <li>One entity count and one link probability only.</li>
+              <li>Indexing policies by action is an old idea (XACML targets). A novelty search and the paper-scale baseline of 200 datastores x 500 requests x 7 sizes are unrun.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <div class="body">
+            <p>Every number on this page comes from the package's claims.json; the bench reads data.json, which the build projects from the validated run and checks field by field.</p>
+            <ul id="claim-list" class="claims"></ul>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <div class="body">
+            <ul>
+              <li>Cedar paper, arXiv 2403.04651v2 (arXiv default license), read for the method and Fig. 15.</li>
+              <li>cedar-examples, oopsla2024-benchmarks: slicing index, generators and template policies, Apache License 2.0.</li>
+              <li>cedarpy 4.12.2 from PyPI, Apache License 2.0.</li>
+              <li>Instrument Sans and JetBrains Mono through Fontsource, SIL Open Font License.</li>
+              <li>Design review against the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/cedar-action-slicing-study">Source and supplied research evidence</a></p></body>
+</html>

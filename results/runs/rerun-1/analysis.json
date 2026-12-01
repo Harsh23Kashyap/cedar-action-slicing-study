@@ -1,0 +1,24 @@
+[
+ {
+  "app": "gdrive-templates",
+  "datastores": 10,
+  "mean_reduction": 0.7182632954715116,
+  "ci95_halfwidth": 0.01861768452659373,
+  "all_decisions_agree": true,
+  "linked_retention": 0.22821319728958,
+  "predicted_retention": 0.2,
+  "mechanism_check": true,
+  "verdict": "supported"
+ },
+ {
+  "app": "github-templates",
+  "datastores": 10,
+  "mean_reduction": 0.4001098749832074,
+  "ci95_halfwidth": 0.018278798513671642,
+  "all_decisions_agree": true,
+  "linked_retention": 0.5766753278932896,
+  "predicted_retention": 0.6,
+  "mechanism_check": true,
+  "verdict": "supported"
+ }
+]

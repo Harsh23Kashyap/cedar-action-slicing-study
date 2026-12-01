@@ -1,0 +1,281 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Adding the action scope to the Cedar slice key cut the slice by a mean of 0.718 on gdrive-templates (95% half-width 0.019, 10 of 10 datastores).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/runs/extension-1/analysis.json#/0/mean_reduction",
+    "results/runs/extension-1/analysis.json#/0/ci95_halfwidth",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0.718",
+    "0.019",
+    "10",
+    "95%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On github-templates the mean cut was 0.400 (95% half-width 0.018, 10 of 10 datastores).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/runs/extension-1/analysis.json#/1/mean_reduction",
+    "results/runs/extension-1/analysis.json#/1/ci95_halfwidth",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0.400",
+    "0.018",
+    "10",
+    "95%"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target was a lower 95% bound of at least 0.30 in both apps; the lower bounds were 0.700 and 0.382.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/runs/extension-1/analysis.json"
+   ],
+   "display_values": [
+    "0.30",
+    "0.700",
+    "0.382",
+    "95%"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Decisions agreed with unsliced evaluation for 4,000 of 4,000 requests under each slice key, 0 discordant.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/runs/extension-1/extension.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "4,000",
+    "0"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Mean slice size fell from 5.41 to 1.52 policies on gdrive and from 3.44 to 2.06 on github.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/extension-1/extension.json"
+   ],
+   "display_values": [
+    "5.41",
+    "1.52",
+    "3.44",
+    "2.06"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The kept share of linked policies was 0.228 against a predicted 0.2 on gdrive and 0.577 against 0.6 on github.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/extension-1/analysis.json#/0/linked_retention",
+    "results/runs/extension-1/analysis.json#/1/linked_retention"
+   ],
+   "display_values": [
+    "0.228",
+    "0.2",
+    "0.577",
+    "0.6"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A clean rerun matched all 20 of 20 rows exactly, timing excluded.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "20"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Our reimplementation of the paper's slicer met 4 of 4 pre-stated checks against Fig. 15 on a development slice of 5 datastores per app.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/runs/baseline-dev-1/baseline.json"
+   ],
+   "display_values": [
+    "4",
+    "15",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Timing is wall clock with Python overhead and is not a claim about Cedar's Rust slicer.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/extension-1/extension.json"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "A novelty search and the paper-scale baseline of 200 datastores x 500 requests x 7 sizes are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "200",
+    "500",
+    "7"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Per datastore on gdrive-templates (seeds 1000 to 1009, 50 entities per type, 200 requests each): policies in the store, mean scope-key slice, mean action-key slice, reduction and kept share of linked policies, each as recorded in extension.json.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/extension-1/extension.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "200",
+    "50",
+    "1000",
+    "498",
+    "5.420",
+    "1.765",
+    "0.674",
+    "0.356",
+    "1001",
+    "494",
+    "5.770",
+    "1.430",
+    "0.752",
+    "0.150",
+    "1002",
+    "533",
+    "4.820",
+    "1.375",
+    "0.715",
+    "0.201",
+    "1003",
+    "481",
+    "5.290",
+    "1.390",
+    "0.737",
+    "0.186",
+    "1004",
+    "518",
+    "6.070",
+    "1.570",
+    "0.741",
+    "0.193",
+    "1005",
+    "478",
+    "5.260",
+    "1.500",
+    "0.218",
+    "1006",
+    "516",
+    "5.670",
+    "1.545",
+    "0.728",
+    "0.210",
+    "1007",
+    "497",
+    "5.165",
+    "1.595",
+    "0.691",
+    "0.296",
+    "1008",
+    "446",
+    "5.340",
+    "0.740",
+    "0.157",
+    "1009",
+    "467",
+    "5.315",
+    "1.650",
+    "0.690",
+    "0.316"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Per datastore on github-templates (seeds 1000 to 1009, 50 entities per type, 200 requests each): policies in the store, mean scope-key slice, mean action-key slice, reduction and kept share of linked policies, each as recorded in extension.json.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/extension-1/extension.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "200",
+    "50",
+    "1000",
+    "233",
+    "3.500",
+    "2.205",
+    "0.370",
+    "0.630",
+    "1001",
+    "282",
+    "3.545",
+    "2.115",
+    "0.403",
+    "0.606",
+    "1002",
+    "235",
+    "3.340",
+    "2.025",
+    "0.394",
+    "0.574",
+    "1003",
+    "236",
+    "3.365",
+    "1.945",
+    "0.422",
+    "0.589",
+    "1004",
+    "254",
+    "3.585",
+    "1.995",
+    "0.444",
+    "0.470",
+    "1005",
+    "265",
+    "3.455",
+    "0.423",
+    "0.451",
+    "1006",
+    "255",
+    "3.445",
+    "2.145",
+    "0.377",
+    "0.629",
+    "1007",
+    "261",
+    "3.385",
+    "2.155",
+    "0.363",
+    "0.636",
+    "1008",
+    "3.460",
+    "2.035",
+    "0.412",
+    "0.609",
+    "1009",
+    "250",
+    "3.305",
+    "2.005",
+    "0.393"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[project]
+name = "study-016-env"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["cedarpy==4.12.2", "pytest==8.3.4", "numpy==2.1.3"]
+
+[tool.uv]
+package = false

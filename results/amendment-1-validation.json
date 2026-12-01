@@ -1,0 +1,145 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/runs/amendment-1/extension.json": "f15f67a971ef84f188c26a94f9e59a825a2206d4319eb1f52288ed073bb336e6",
+  "results/runs/amendment-1/analysis.json": "3957244e685fc394fd7e92ac02ef0c3967dafb2e0d33605b0e411750c9d8607f",
+  "results/runs/amendment-1/progress.jsonl": "e8ac77b24f04ed72cb3f48313af10dc9473a6a6aa1cc64df1bad8514e93572db",
+  "results/runs/amendment-1/receipts/gdrive-templates-1000.json.gz": "29f76f57381bf37b4034c9b51d70760c41db512fc261a77fcfd92a8b20f690c4",
+  "results/runs/amendment-1/receipts/gdrive-templates-1001.json.gz": "88c67a6497359358ea1952ccceb4ca3096df18c3c0e38cfb6365a7f423980f59",
+  "results/runs/amendment-1/receipts/gdrive-templates-1002.json.gz": "e679aa282745d4c5ee05e258d105670f28afd24743594d69bdb824720d4ef415",
+  "results/runs/amendment-1/receipts/gdrive-templates-1003.json.gz": "a522ec37cb33611a2d3f38efdadc2152049e7d94d9e9761545c319d64337b3fd",
+  "results/runs/amendment-1/receipts/gdrive-templates-1004.json.gz": "2adfde1f96ceaea177ae35180918eb8f626b43f360b04ea216a40070d311369a",
+  "results/runs/amendment-1/receipts/gdrive-templates-1005.json.gz": "70ceb4cb98c86bb58283f12f1a9919ce7fc02e36b1bb41d8bccb84495e63315b",
+  "results/runs/amendment-1/receipts/gdrive-templates-1006.json.gz": "df09731d2f4f5c4b8fd83e5270783ee728a85427c1a7ec5e940c7476daaa0dc9",
+  "results/runs/amendment-1/receipts/gdrive-templates-1007.json.gz": "86701acf39d8e36ed582c0572069a7249123eb9175b783d0231109086df9e2aa",
+  "results/runs/amendment-1/receipts/gdrive-templates-1008.json.gz": "561aa388a18c58df7be9f1462956e8d6214680a2c0b2324fe021513cf5942f34",
+  "results/runs/amendment-1/receipts/gdrive-templates-1009.json.gz": "fd6e3a3c7bb58d452d06a0e3f2dcedb4674da8c4a7bc704c3b6c9c764ded068b",
+  "results/runs/amendment-1/receipts/github-templates-1000.json.gz": "a0fe77e1dcb87512a2be1fab7d9032728cc209047108708208ea782e6f2f6e04",
+  "results/runs/amendment-1/receipts/github-templates-1001.json.gz": "e761e6586803b1977fbbcadcc4cefe7a27bb5ec6068997a4c0a9dcc59cc792d1",
+  "results/runs/amendment-1/receipts/github-templates-1002.json.gz": "e224db9180b0218c5429cd8afa02d3464c5a7a6ea6c570c8d5c5675c620f10f1",
+  "results/runs/amendment-1/receipts/github-templates-1003.json.gz": "cc6f03d2810a99b675845acf61a7572a3e1b219c213708ce7d7dc3bd793fffcc",
+  "results/runs/amendment-1/receipts/github-templates-1004.json.gz": "33af1f9b058ab51f9ddc0d4a74855fe153582d8c371e6103869e4bb56bfb1560",
+  "results/runs/amendment-1/receipts/github-templates-1005.json.gz": "3aca4ebfe6d6bc4b7ef43df94f314b51c578f7bc195131b2a38dbc11944d6237",
+  "results/runs/amendment-1/receipts/github-templates-1006.json.gz": "513fee8be7a97763951e192ffe758685dfafc976de5203f501b5209915ed6582",
+  "results/runs/amendment-1/receipts/github-templates-1007.json.gz": "d83d033aa736e3751f5eac70b38a12f6b91608214384e6aef6290c9415d0e8b1",
+  "results/runs/amendment-1/receipts/github-templates-1008.json.gz": "0e3ec3c186d29354a699d88982888213bdbad5d2422b1b390c97100d33378beb",
+  "results/runs/amendment-1/receipts/github-templates-1009.json.gz": "c35f5941a52794b7ca9e44f67cafb7f1ead4928e7a98ca043d9d17acdf12fdd1"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "membership and order: 10 eval seeds per app, protocol order",
+   "ok": true,
+   "detail": "20 rows"
+  },
+  {
+   "name": "split: no development seed in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "design: 50 entities and 200 requests per datastore",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipts: each row equals its receipt stdout, exit 0",
+   "ok": true,
+   "detail": "20 receipts; mismatched: []"
+  },
+  {
+   "name": "progress.jsonl equals extension.json row for row",
+   "ok": true,
+   "detail": "20 lines"
+  },
+  {
+   "name": "identities: total = static + linked, fraction, reduction, action slice <= scope slice",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "primary endpoint recomputed: gdrive-templates",
+   "ok": true,
+   "detail": "n 10, mean 0.7182632954715116, half-width 0.01861897673546672, verdict supported"
+  },
+  {
+   "name": "primary endpoint recomputed: github-templates",
+   "ok": true,
+   "detail": "n 10, mean 0.4001098749832074, half-width 0.01828006720127846, verdict supported"
+  },
+  {
+   "name": "decisions: zero discordant of 4,000 per slice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal: frozen files unchanged",
+   "ok": true,
+   "detail": "9 files"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two datastore rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: one datastore's action slice size and reduction",
+   "rejected": true
+  },
+  {
+   "name": "score change: reported mean reduction",
+   "rejected": true
+  },
+  {
+   "name": "membership change: development seed swapped in",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one datastore dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: app label on one row",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict",
+   "rejected": true
+  },
+  {
+   "name": "decision change: one discordant request",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "gdrive-templates": 0.7182632954715116,
+   "github-templates": 0.4001098749832074
+  },
+  "per_app": {
+   "gdrive-templates": {
+    "datastores": 10,
+    "mean_reduction": 0.7182632954715116,
+    "ci95_halfwidth": 0.01861897673546672,
+    "lower_bound": 0.6996443187360448,
+    "all_decisions_agree": true,
+    "linked_retention": 0.22821319728958,
+    "mechanism_check": true,
+    "verdict": "supported",
+    "decisions_checked": 2000
+   },
+   "github-templates": {
+    "datastores": 10,
+    "mean_reduction": 0.4001098749832074,
+    "ci95_halfwidth": 0.01828006720127846,
+    "lower_bound": 0.38182980778192893,
+    "all_decisions_agree": true,
+    "linked_retention": 0.5766753278932896,
+    "mechanism_check": true,
+    "verdict": "supported",
+    "decisions_checked": 2000
+   }
+  }
+ }
+}

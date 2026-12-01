@@ -1,0 +1,19 @@
+{"pairs": [
+ {"name": "light text on page", "fg": "#1d2118", "bg": "#f6f7f2", "kind": "text"},
+ {"name": "light secondary on page", "fg": "#4a5243", "bg": "#f6f7f2", "kind": "text"},
+ {"name": "light muted on page", "fg": "#5c6454", "bg": "#f6f7f2", "kind": "text"},
+ {"name": "light muted on surface", "fg": "#5c6454", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on page", "fg": "#4d7c0f", "bg": "#f6f7f2", "kind": "text"},
+ {"name": "light accent text on surface", "fg": "#4d7c0f", "bg": "#ffffff", "kind": "text"},
+ {"name": "light button text on accent", "fg": "#ffffff", "bg": "#4d7c0f", "kind": "text"},
+ {"name": "light scope cells on surface", "fg": "#857b69", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light chart axis on surface", "fg": "#5c6454", "bg": "#ffffff", "kind": "ui"},
+ {"name": "dark text on page", "fg": "#e8eadf", "bg": "#15170f", "kind": "text"},
+ {"name": "dark secondary on page", "fg": "#bcc2af", "bg": "#15170f", "kind": "text"},
+ {"name": "dark muted on page", "fg": "#9fa592", "bg": "#15170f", "kind": "text"},
+ {"name": "dark muted on surface", "fg": "#9fa592", "bg": "#1e2117", "kind": "text"},
+ {"name": "dark accent text on surface", "fg": "#9cc75a", "bg": "#1e2117", "kind": "text"},
+ {"name": "dark button text on accent", "fg": "#15170f", "bg": "#9cc75a", "kind": "text"},
+ {"name": "dark scope cells on surface", "fg": "#a89d88", "bg": "#1e2117", "kind": "ui"},
+ {"name": "dark chart axis on surface", "fg": "#9fa592", "bg": "#1e2117", "kind": "ui"}
+]}

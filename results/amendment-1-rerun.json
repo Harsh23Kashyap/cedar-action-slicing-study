@@ -1,0 +1,30 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, no rebuild); __pycache__ removed, PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1; new run directory results/runs/amendment-1",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 ../projects/study-016/environment/.venv/bin/python -B ../projects/study-016/scripts/run_extension.py amendment-1",
+  "python3 validate/compare_rerun.py results/runs/extension-1 results/runs/amendment-1 results/amendment-1-rerun.json"
+ ],
+ "original": "results/runs/extension-1",
+ "rerun": "results/runs/amendment-1",
+ "methods_rerun": [
+  "scope-only slice (control)",
+  "action-aware slice",
+  "unsliced cedarpy evaluation"
+ ],
+ "compared": [
+  "extension.json[*] all fields except timings (20 rows)",
+  "analysis.json (both apps, all fields)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "median_us_unsliced",
+  "median_us_sliced",
+  "median_us_action_sliced"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (PROTOCOL.md Rerun tolerance)"
+ },
+ "matched": true,
+ "differences": []
+}

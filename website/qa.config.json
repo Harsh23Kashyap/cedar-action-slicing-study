@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-016-bench"],
+  "steps": [
+    {"name": "switch to github-templates", "actions": [{"click": "[data-app=github-templates]"}], "expect": [{"text": ["#case-title", "github-templates, seed 1000"]}]},
+    {"name": "select seed 1004", "actions": [{"click": "#cases button[data-seed='1004']"}], "expect": [{"text": ["#case-facts", "0\\.444"]}, {"text": ["#case-title", "seed 1004"]}]},
+    {"name": "compare with gdrive seed 1001", "actions": [{"select": ["#compare", "gdrive-templates:1001"]}], "expect": [{"text": ["#compare-table", "0\\.752"]}]},
+    {"name": "open the paper disclosure", "actions": [{"click": ".notes details:first-of-type summary"}], "expect": [{"visible": ".notes details:first-of-type .body"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
